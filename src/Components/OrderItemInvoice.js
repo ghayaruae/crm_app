@@ -349,7 +349,7 @@ const OrderItemInvoice = ({ order, orderItems, address, returnData, cancelData, 
                                 Number(totalReturnedQty) -
                                 Number(totalCancelledQty);
 
-                            if (remainingQty <= 0) return null;
+                            // if (remainingQty <= 0) return null;
 
                             return (
                                 <tr key={item.item_number}>
@@ -358,7 +358,7 @@ const OrderItemInvoice = ({ order, orderItems, address, returnData, cancelData, 
                                     <td style={invoiceStyles.itemCell} align="left">{item?.item_number}</td>
                                     <td style={invoiceStyles.itemCell} align="left">{item?.item_brand}</td>
                                     <td style={invoiceStyles.itemCell} align="left">{item?.business_order_item_price}</td>
-                                    <td style={invoiceStyles.itemCell} align="left">{remainingQty}</td>
+                                    <td style={invoiceStyles.itemCell} align="left">{new Date() >= new Date("2026-09-01") ? item.item_qty : remainingQty}</td>
                                     <td style={invoiceStyles.itemCell} align="left">{item?.item_vat_amount}</td>
                                     <td style={invoiceStyles.itemCell} align="left">
                                         {(item?.item_sub_total)}
