@@ -10,6 +10,8 @@ const CustomerTransactions = ({ business_id }) => {
     const [loading, setLoading] = useState(false)
     const navigate = useNavigate();
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const [statements, setStatements] = useState([]);
     const [businessInfo, setBusinessInfo] = useState({});
     const [currentDue, setCurrentDue] = useState();
@@ -114,7 +116,7 @@ const CustomerTransactions = ({ business_id }) => {
                                                     <h6 className="text-muted mb-1">Total Statement Due Amount</h6>
                                                     <h5 className={`mb-0 text-primary fw-bold`}>
                                                         {
-                                                            statements && statements.length > 0 ? `${GetCurrentStatement().total_due_amount?.toFixed(2)} AED` : `0.00 AED`
+                                                            statements && statements.length > 0 ? `${GetCurrentStatement().total_due_amount?.toFixed(2)} ${order_currency}` : `0.00 ${order_currency}`
                                                         }
                                                     </h5>
                                                 </div>
@@ -124,7 +126,7 @@ const CustomerTransactions = ({ business_id }) => {
                                                     <h6 className="text-muted mb-1">Current Due Amount</h6>
                                                     <h5 className={`mb-0 text-primary fw-bold`}>
                                                         {
-                                                            currentDue ? `${currentDue.toFixed(2)} AED` : `0.00 AED`
+                                                            currentDue ? `${currentDue.toFixed(2)} ${order_currency}` : `0.00 ${order_currency}`
                                                         }
                                                     </h5>
                                                 </div>
@@ -135,7 +137,7 @@ const CustomerTransactions = ({ business_id }) => {
                                                     <h6 className="text-muted mb-1">Credit Limit</h6>
                                                     <h5 className={`mb-0 text-primary fw-bold`}>
                                                         {
-                                                            businessInfo ? `${businessInfo.business_credit_limit} AED` : `0.00 AED`
+                                                            businessInfo ? `${businessInfo.business_credit_limit} ${order_currency}` : `0.00 ${order_currency}`
                                                         }
                                                     </h5>
                                                 </div>
@@ -181,7 +183,7 @@ const CustomerTransactions = ({ business_id }) => {
                                                                 className='text-danger fw-bold'
                                                                 style={{ padding: "5px" }}
                                                             >
-                                                                {parseFloat(item?.total_due_amount).toFixed(2)} AED
+                                                                {parseFloat(item?.total_due_amount).toFixed(2)} {order_currency}
                                                             </td>
                                                             <td
                                                                 style={{ padding: "5px" }}

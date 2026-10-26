@@ -5,6 +5,8 @@ import { ConfigContext } from "../Context/ConfigContext";
 const Header = () => {
   const { permissions } = useContext(ConfigContext);
 
+  const isghayar = process.env.REACT_APP_NAME === "GHAYAR";
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("business_salesman_id");
@@ -296,7 +298,7 @@ const Header = () => {
                   </span>
                   <span className="logo-lg">
                     <img
-                      src="/assets/images/main-logo.png"
+                      src={isghayar ? "/assets/images/main-logo.png" : "/assets/images/ksa-main-logo.png"}
                       alt="logo_image"
                       height={80}
                     />
@@ -309,7 +311,7 @@ const Header = () => {
                   </span>
                   <span className="logo-lg">
                     <img
-                      src="/assets/images/main-logo.png"
+                      src={isghayar ? "/assets/images/main-logo.png" : "/assets/images/ksa-main-logo.png"}
                       alt="logo_image"
                       height={17}
                     />
@@ -380,18 +382,18 @@ const Header = () => {
         <div className="navbar-brand-box">
           <NavLink to="/" className="logo logo-dark">
             <span className="logo-sm">
-              <img src="/assets/images/main-logo.png" alt height={22} />
+              <img src={isghayar ? "/assets/images/main-logo.png" : "/assets/images/ksa-main-logo.png"} alt height={22} />
             </span>
             <span className="logo-lg">
-              <img src="/assets/images/main-logo.png" alt height={17} />
+              <img src={isghayar ? "/assets/images/main-logo.png" : "/assets/images/ksa-main-logo.png"} alt height={17} />
             </span>
           </NavLink>
           <NavLink to="/" className="logo logo-light">
             <span className="logo-sm">
-              <img src="/assets/images/main-logo.png" alt height={22} />
+              <img src={isghayar ? "/assets/images/main-logo.png" : "/assets/images/ksa-main-logo.png"} alt height={22} />
             </span>
             <span className="logo-lg">
-              <img src="/assets/images/main-logo.png" alt height={50} />
+              <img src={isghayar ? "/assets/images/main-logo.png" : "/assets/images/ksa-main-logo.png"} alt height={50} />
             </span>
           </NavLink>
           <button

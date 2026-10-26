@@ -13,6 +13,8 @@ const AllBusinesses = () => {
     const { primaryColor, apiHeaderJson, apiURL } = useContext(ConfigContext)
     const headers = apiHeaderJson;
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const { status } = useParams();
 
     const [data, setData] = useState([])
@@ -231,7 +233,7 @@ const AllBusinesses = () => {
                                                                         <td>{row.busienss_trn}</td>
                                                                         <td>{row.business_email}</td>
                                                                         <td>{row.business_reward_points_balance}</td>
-                                                                        <td>{row.business_credit_limit} AED</td>
+                                                                        <td>{row.business_credit_limit} {order_currency}</td>
 
                                                                         <td className="d-flex gap-2 justify-content-center">
                                                                             <Link to={`/CustomerDashboard/${row.business_id}`}>

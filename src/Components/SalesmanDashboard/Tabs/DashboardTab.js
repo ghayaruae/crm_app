@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom';
 
 const DashboardTab = ({ data, salesman_data, sales_data }) => {
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const dashboardCards = [
         {
             title: "Pending Orders",
@@ -57,7 +59,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
         {
             title: "Total Orders",
             value: sales_data?.total_orders || 0,
-            subValue: `${Number(sales_data?.total_amount || 0)?.toFixed(2)} AED`,
+            subValue: `${Number(sales_data?.total_amount || 0)?.toFixed(2)} ${order_currency}`,
             icon: "ri-shopping-bag-line",
             bg: "bg-primary-subtle",
             iconBg: "bg-primary",
@@ -66,7 +68,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
         {
             title: "Pending",
             value: sales_data?.pending_count || 0,
-            subValue: `${Number(sales_data?.pending_amount || 0)?.toFixed(2)} AED`,
+            subValue: `${Number(sales_data?.pending_amount || 0)?.toFixed(2)} ${order_currency}`,
             icon: "ri-time-line",
             bg: "bg-warning-subtle",
             iconBg: "bg-warning",
@@ -75,7 +77,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
         {
             title: "In Progress",
             value: sales_data?.in_progress_count || 0,
-            subValue: `${Number(sales_data?.in_progress_amount || 0)?.toFixed(2)} AED`,
+            subValue: `${Number(sales_data?.in_progress_amount || 0)?.toFixed(2)} ${order_currency}`,
             icon: "ri-loader-4-line",
             bg: "bg-info-subtle",
             iconBg: "bg-info",
@@ -84,7 +86,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
         {
             title: "Delivered",
             value: sales_data?.delivered_count || 0,
-            subValue: `${Number(sales_data?.delivered_amount || 0)?.toFixed(2)} AED`,
+            subValue: `${Number(sales_data?.delivered_amount || 0)?.toFixed(2)} ${order_currency}`,
             icon: "ri-checkbox-circle-line",
             bg: "bg-success-subtle",
             iconBg: "bg-success",
@@ -93,7 +95,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
         {
             title: "Returned",
             value: sales_data?.returned_count || 0,
-            subValue: `${Number(sales_data?.returned_amount || 0)?.toFixed(2)} AED`,
+            subValue: `${Number(sales_data?.returned_amount || 0)?.toFixed(2)} ${order_currency}`,
             icon: "ri-arrow-go-back-line",
             bg: "bg-secondary-subtle",
             iconBg: "bg-secondary",
@@ -102,7 +104,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
         {
             title: "Cancelled",
             value: sales_data?.cancelled_count || 0,
-            subValue: `${Number(sales_data?.cancelled_amount || 0)?.toFixed(2)} AED`,
+            subValue: `${Number(sales_data?.cancelled_amount || 0)?.toFixed(2)} ${order_currency}`,
             icon: "ri-close-circle-line",
             bg: "bg-danger-subtle",
             iconBg: "bg-danger",
@@ -126,7 +128,7 @@ const DashboardTab = ({ data, salesman_data, sales_data }) => {
 
                                         {card.name ? (
                                             <div>
-                                                <div className="small mb-1">Target Amount: {card.target} AED</div>
+                                                <div className="small mb-1">Target Amount: {card.target} {order_currency}</div>
                                                 <div className="small text-muted">
                                                     Target Date: {DateFormater(card.from)} → {DateFormater(card.to)}
                                                 </div>

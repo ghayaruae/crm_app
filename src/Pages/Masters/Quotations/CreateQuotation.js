@@ -15,6 +15,7 @@ const CreateQuotation = () => {
     const { quotation_id } = useParams()
     const navigate = useNavigate()
     const headers = apiHeaderJson;
+    const order_currency = process.env.REACT_APP_CURRENCY;
 
     // Form State
     const [formData, setFormData] = useState({
@@ -942,7 +943,7 @@ const CreateQuotation = () => {
 
                                                         <div className="col-md-2">
                                                             <label className="form-label">
-                                                                Price (AED) <span className="text-danger">*</span>
+                                                                Price ({order_currency}) <span className="text-danger">*</span>
                                                             </label>
                                                             <input
                                                                 type="number"
@@ -969,7 +970,7 @@ const CreateQuotation = () => {
                                                             {itemErrors.item_vat && <div className="invalid-feedback">{itemErrors.item_vat}</div>}
                                                         </div>
                                                         <div className="col-md-2">
-                                                            <label className="form-label">Total Amount (AED)</label>
+                                                            <label className="form-label">Total Amount ({order_currency})</label>
                                                             <input
                                                                 type="text"
                                                                 className="form-control bg-light"
@@ -1050,7 +1051,7 @@ const CreateQuotation = () => {
                                                         </div>
                                                         <div className="col-md-2">
                                                             <label className="form-label">
-                                                                Price (AED) <span className="text-danger">*</span>
+                                                                Price ({order_currency}) <span className="text-danger">*</span>
                                                             </label>
                                                             <input
                                                                 type="number"
@@ -1079,7 +1080,7 @@ const CreateQuotation = () => {
                                                             {itemErrors.item_vat && <div className="invalid-feedback">{itemErrors.item_vat}</div>}
                                                         </div>
                                                         <div className="col-md-2">
-                                                            <label className="form-label">Total Amount (AED)</label>
+                                                            <label className="form-label">Total Amount ({order_currency})</label>
                                                             <input
                                                                 type="text"
                                                                 className="form-control bg-light"
@@ -1112,9 +1113,9 @@ const CreateQuotation = () => {
                                                                     <th>Item Name</th>
                                                                     <th>Brand Name</th>
                                                                     <th>Quantity</th>
-                                                                    <th>Price (AED)</th>
+                                                                    <th>Price ({order_currency})</th>
                                                                     <th>VAT%</th>
-                                                                    <th>Total (AED)</th>
+                                                                    <th>Total ({order_currency})</th>
                                                                     <th>Action</th>
                                                                 </tr>
                                                             </thead>
@@ -1126,9 +1127,9 @@ const CreateQuotation = () => {
                                                                         <td>{item.item_name}</td>
                                                                         <td>{item.item_brand_name}</td>
                                                                         <td>{item.item_qty}</td>
-                                                                        <td>AED {parseFloat(item.item_price).toFixed(2)}</td>
+                                                                        <td>{order_currency} {parseFloat(item.item_price).toFixed(2)}</td>
                                                                         <td>{item.item_vat}%</td>
-                                                                        <td className="fw-bold">AED {parseFloat(item.item_total).toFixed(2)}</td>
+                                                                        <td className="fw-bold">{order_currency} {parseFloat(item.item_total).toFixed(2)}</td>
                                                                         <td>
                                                                             <button
                                                                                 type="button"
@@ -1146,7 +1147,7 @@ const CreateQuotation = () => {
                                                                 <tr>
                                                                     <td colSpan="7" className="text-end fw-bold">Grand Total:</td>
                                                                     <td className="fw-bold">
-                                                                        AED {itemsData.reduce((sum, item) => sum + parseFloat(item.item_total), 0).toFixed(2)}
+                                                                        {order_currency} {itemsData.reduce((sum, item) => sum + parseFloat(item.item_total), 0).toFixed(2)}
                                                                     </td>
                                                                     <td></td>
                                                                 </tr>

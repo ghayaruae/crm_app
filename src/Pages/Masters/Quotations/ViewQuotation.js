@@ -9,6 +9,8 @@ import { getValidityDays } from '../../../Components/GlobalFunctions';
 const ViewQuotation = () => {
     const { apiURL, apiHeaderJson, primaryColor } = useContext(ConfigContext);
     const { quotation_id } = useParams();
+    const order_currency = process.env.REACT_APP_CURRENCY;
+    const isghayar = process.env.REACT_APP_NAME === "GHAYAR";
 
     const [quotation, setQuotation] = useState(null);
     const [items, setItems] = useState([]);
@@ -109,7 +111,7 @@ const ViewQuotation = () => {
             } else {
                 result += convertHundreds(dollars);
             }
-            result += 'AED';
+            result += `${order_currency}`;
         }
 
         if (cents > 0) {
@@ -157,7 +159,7 @@ const ViewQuotation = () => {
                             <div className="col-3">
 
                                 <img
-                                    src="/assets/images/main-logo-2.png"
+                                    src={isghayar ? "/assets/images/main-logo-2.png" : "/assets/images/ksa-main-logo-2.png"}
                                     style={{
                                         width: "180px",
                                         objectFit: "contain"
@@ -311,7 +313,7 @@ const ViewQuotation = () => {
 
                                 <div className="col-7">
 
-                                    AED :
+                                    {order_currency} :
 
                                     {numberToWords(calculateNetAmount())}
 

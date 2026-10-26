@@ -16,6 +16,8 @@ const OrderList = ({
   const { apiHeaderJson, apiURL } = useContext(ConfigContext)
   const headers = apiHeaderJson;
 
+  const order_currency = process.env.REACT_APP_CURRENCY;
+
   const [openReturnIndex, setOpenReturnIndex] = useState(null);
   const [openCancelIndex, setOpenCancelIndex] = useState(null);
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -333,7 +335,7 @@ const OrderList = ({
                                                 parseFloat(
                                                   ret.business_return_total_refund_amount
                                                 ).toFixed(2)
-                                              } AED
+                                              } {order_currency}
                                             </div>
 
                                             {
@@ -432,7 +434,7 @@ const OrderList = ({
                                                 parseFloat(
                                                   cancel.business_order_cancel_item_sub_total || 0
                                                 ).toFixed(2)
-                                              } AED
+                                              } {order_currency}
                                             </div>
 
                                             {/* REQUEST REMARK */}
@@ -659,7 +661,7 @@ const OrderList = ({
                         <tr>
                           <td>Discount :</td>
                           <td className="text-end">
-                            {orderDetails?.business_order_total_saving ?? 0} AED
+                            {orderDetails?.business_order_total_saving ?? 0} {order_currency}
                           </td>
                         </tr>
                       )
@@ -669,7 +671,7 @@ const OrderList = ({
                       orderDetails?.business_order_total_saving > 0 && <tr>
                         <td>Taxable Amount :</td>
                         <td className="text-end">
-                          {orderDetails?.business_order_sub_total - orderDetails?.business_order_total_saving ?? 0} AED
+                          {orderDetails?.business_order_sub_total - orderDetails?.business_order_total_saving ?? 0} {order_currency}
                         </td>
                       </tr>
                     }
@@ -692,7 +694,7 @@ const OrderList = ({
                       <tr>
                         <th>Due Amount</th>
                         <td className="text-end text-danger fw-bold">
-                          {orderDetails?.business_balance_amount} AED
+                          {orderDetails?.business_balance_amount} {order_currency}
                         </td>
                       </tr>
                     }

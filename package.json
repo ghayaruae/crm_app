@@ -39,9 +39,13 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start:uae": "env-cmd -f .env.uae react-scripts start",
+    "start:ksa": "env-cmd -f .env.ksa react-scripts start",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build": "react-scripts build",
+    "build:uae": "env-cmd -f .env.uae cross-env BUILD_PATH=build react-scripts build",
+    "build:ksa": "env-cmd -f .env.ksa cross-env BUILD_PATH=build react-scripts build"
   },
   "eslintConfig": {
     "extends": [
@@ -62,6 +66,8 @@
     ]
   },
   "devDependencies": {
+    "cross-env": "^10.1.0",
+    "env-cmd": "^11.0.0",
     "typescript": "^4.9.5"
   }
 }

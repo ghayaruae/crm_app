@@ -15,6 +15,8 @@ const BusinessOrders = () => {
     const headers = apiHeaderJson
     const datePickerRef = useRef(null)
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const [data, setData] = useState([])
     const [selectedStatus, setSelectedStatus] = useState(null)
     const [next, setNext] = useState(false)
@@ -250,7 +252,7 @@ const BusinessOrders = () => {
                                                                     </td>
                                                                     <td>{DateFormater(row.business_order_date)}</td>
                                                                     <td>{row.business_order_payment_method}</td>
-                                                                    <td className='text-success fw-bold'>{row.business_order_grand_total} AED</td>
+                                                                    <td className='text-success fw-bold'>{row.business_order_grand_total} {order_currency}</td>
                                                                     <td>{row.business_order_earned_points}</td>
                                                                     <td>{GetStatusBadge(row.business_order_status)}</td>
                                                                     <td className='d-flex gap-2 justify-content-center'>

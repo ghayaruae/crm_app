@@ -9,6 +9,8 @@ const CustomerInfo = ({ business_id }) => {
     const [businessInfo, setBusinessInfo] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const GetBusinessInfo = async () => {
         try {
             const headers = apiHeaderJson;
@@ -67,7 +69,7 @@ const CustomerInfo = ({ business_id }) => {
                     </div>
                 </div>
             </div>
-            
+
             {/* Business Info Card */}
             <div className="col-md-12 mb-3">
                 <div className="card shadow-sm border-0">
@@ -148,13 +150,13 @@ const CustomerInfo = ({ business_id }) => {
 
                                 <div className="col-md-6">
                                     <div className="p-2 border rounded">
-                                        <strong>Account Credit Limit : </strong> <span className="text-success fw-bold">{businessInfo.business_credit_limit} AED</span>
+                                        <strong>Account Credit Limit : </strong> <span className="text-success fw-bold">{businessInfo.business_credit_limit} {order_currency}</span>
                                     </div>
                                 </div>
 
                                 <div className="col-md-6">
                                     <div className="p-2 border rounded">
-                                        <strong>Account Credit Balance : </strong> <span className="text-danger fw-bold">{businessInfo.business_credit_balance} AED</span>
+                                        <strong>Account Credit Balance : </strong> <span className="text-danger fw-bold">{businessInfo.business_credit_balance} {order_currency}</span>
                                     </div>
                                 </div>
 

@@ -12,6 +12,8 @@ const MainDashboard = () => {
     const { apiHeaderJson, apiURL } = useContext(ConfigContext);
     const headers = apiHeaderJson;
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const [info, setInfo] = useState({});
     const [aboveTargetData, setAboveTargetData] = useState([]);
     const [belowTargetData, setBelowTargetData] = useState([]);
@@ -185,7 +187,7 @@ const MainDashboard = () => {
                                                                     duration={1.5}
                                                                     separator=","
                                                                 />
-                                                                {item.key === "total_salesman_targets" && " AED"}
+                                                                {item.key === "total_salesman_targets" && ` ${order_currency}`}
                                                             </h4>
                                                         </div>
                                                         <div

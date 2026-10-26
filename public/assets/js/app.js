@@ -102,6 +102,8 @@
         }));
   }
   function i() {
+    var cfg = window.APP_CONFIG || {};
+    var logoSrc = cfg.logoUrl || "/assets/images/logo-sm.png";
     var n,
       e = document.documentElement.getAttribute("data-layout"),
       t = sessionStorage.getItem("defaultAttribute"),
@@ -111,7 +113,7 @@
       (document.querySelector(".navbar-menu") &&
         (document.querySelector(".navbar-menu").innerHTML = d),
         ((n = document.createElement("ul")).innerHTML =
-          '<a href="/" class="logo"><img src="/assets/images/logo-sm.png" alt="" height="34"></a>'),
+          '<a href="/" class="logo animate__animated animate__zoomIn"><img src="' + logoSrc + '" id="icon-logo" alt="" height="34"></a>'),
         Array.from(
           document.getElementById("navbar-nav").querySelectorAll(".menu-link")
         ).forEach(function (e) {

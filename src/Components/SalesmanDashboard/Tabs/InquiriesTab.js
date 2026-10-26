@@ -11,6 +11,8 @@ const InquiriesTab = () => {
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(true)
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const getList = async () => {
         try {
             const headers = apiHeaderJson
@@ -76,7 +78,7 @@ const InquiriesTab = () => {
                                                                 </span>
                                                             </td>
                                                             <td className='text-dark fw-bold'>{row.request_part_qty}</td>
-                                                            <td className='text-danger fw-bold'>{row.request_part_market_price} AED</td>
+                                                            <td className='text-danger fw-bold'>{row.request_part_market_price} {order_currency}</td>
                                                         </tr>
                                                     ))
                                                 ) : (

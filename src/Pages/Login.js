@@ -8,6 +8,8 @@ const Login = () => {
     const { handleUpdateLogin, apiURL, primaryColor } = useContext(ConfigContext);
     const brandRed = "#E20914";
 
+    const isghayar = process.env.REACT_APP_NAME === "GHAYAR";
+
     const [IsDisable, setIsDisable] = useState(false);
     const [IsShow, setIsShow] = useState(false);
     const [userName, setUserName] = useState("");
@@ -76,7 +78,7 @@ const Login = () => {
                     <div className="col-md-7 p-4 bg-dark-subtle"
                         style={{ borderRadius: "0 14px 14px 0" }}>
                         <img
-                            src="/assets/images/main-logo-2.png"
+                            src={isghayar ? "/assets/images/main-logo-2.png" : "/assets/images/ksa-main-logo-2.png"}
                             alt="Brand Logo"
                             className="img-fluid"
                             style={{ maxWidth: "100px" }}

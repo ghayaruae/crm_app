@@ -12,6 +12,7 @@ const AllBusinessesReport = () => {
 
     const { primaryColor, apiHeaderJson, apiURL } = useContext(ConfigContext)
     const headers = apiHeaderJson;
+    const order_currency = process.env.REACT_APP_CURRENCY;
 
     const { status } = useParams();
 
@@ -272,7 +273,7 @@ const AllBusinessesReport = () => {
                                                                         <td>{row?.busienss_trn}</td>
                                                                         <td>{row?.business_email}</td>
                                                                         <td className="text-danger fw-bold">
-                                                                            {row?.business_credit_limit} AED
+                                                                            {row?.business_credit_limit} {order_currency}
                                                                         </td>
                                                                         <td>{row?.total_orders || "No Order yet"}</td>
                                                                     </tr>

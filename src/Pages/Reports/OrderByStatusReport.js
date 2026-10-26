@@ -14,6 +14,7 @@ const OrderByStatusReport = () => {
     const { primaryColor, apiHeaderJson, apiURL } = useContext(ConfigContext)
     const headers = apiHeaderJson
     const datePickerRef = useRef(null)
+    const order_currency = process.env.REACT_APP_CURRENCY;
 
     const { status } = useParams();
 
@@ -219,7 +220,7 @@ const OrderByStatusReport = () => {
                                                                 </td>
                                                                 <td>{DateFormater(row.business_order_date)}</td>
                                                                 <td>{row.business_order_payment_method}</td>
-                                                                <td className='text-success fw-bold'>{row.business_order_grand_total} AED</td>
+                                                                <td className='text-success fw-bold'>{row.business_order_grand_total} {order_currency}</td>
                                                                 <td>{row.business_order_earned_points}</td>
                                                                 <td>{GetStatusBadge(row.business_order_status)}</td>
                                                             </tr>

@@ -5,8 +5,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>CRM Ghayar</title>
-  <link rel="icon" href="logo-sm.png" />
+  <title>CRM %REACT_APP_NAME%</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Meta Tags for SEO -->
@@ -31,9 +30,7 @@
     content="Complete CRM platform for managing customer relationships, sales pipelines, and business growth." />
   <meta name="twitter:image" content="%PUBLIC_URL%/assets/images/preview.png" />
 
-  <link rel="apple-touch-icon" href="logo192.png" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="shortcut icon" href="%PUBLIC_URL%/assets/images/logo-sm.png" />
+  <link id="app-favicon" rel="icon" type="image/x-icon" href="%PUBLIC_URL%/assets/images/favicon/favicon.ico" />
 
   <!-- CSS Dependencies -->
   <link href="%PUBLIC_URL%/assets/libs/jsvectormap/css/jsvectormap.min.css" rel="stylesheet" type="text/css" />
@@ -150,6 +147,43 @@
       });
       return true;
     });
+  </script>
+
+  <script>
+    (function () {
+      var country = "%REACT_APP_COUNTRY%".trim().toUpperCase();
+      var isKsa = country === "KSA";
+
+      var faviconUrl = "%PUBLIC_URL%/assets/images/" +
+        (isKsa ? "favicon-alemitiyaz" : "favicon") + "/favicon.ico";
+      var logoUrl = "%PUBLIC_URL%/assets/images/" +
+        (isKsa ? "ksa-main-logo.png" : "logo-sm.png");
+
+      // Expose for app.js (which is a plain script, no process.env)
+      window.APP_CONFIG = { country: country, logoUrl: logoUrl, faviconUrl: faviconUrl };
+
+      // Favicon is in static HTML — safe to set immediately
+      var favicon = document.getElementById("app-favicon");
+      if (favicon) favicon.href = faviconUrl;
+
+      // The logo is rendered later by React / app.js, so watch the DOM
+      function applyLogo() {
+        document.querySelectorAll("#icon-logo").forEach(function (img) {
+          if (img.getAttribute("src") !== logoUrl) {
+            img.setAttribute("src", logoUrl);
+          }
+        });
+      }
+
+      applyLogo(); // in case it already exists
+
+      new MutationObserver(applyLogo).observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src"]     // catches app.js replacing the src
+      });
+    })();
   </script>
 </body>
 

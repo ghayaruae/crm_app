@@ -9,6 +9,8 @@ const AchievementStats = ({
 }) => {
     const [activeTab, setActiveTab] = useState('above')
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const renderTable = (data, type) => {
         const isAbove = type === 'above'
 
@@ -23,8 +25,8 @@ const AchievementStats = ({
                                 <th>Contact</th>
                                 <th>From Date</th>
                                 <th>To Date</th>
-                                <th className="text-end">Target (AED)</th>
-                                <th className="text-end">Achievement (AED)</th>
+                                <th className="text-end">Target ({order_currency})</th>
+                                <th className="text-end">Achievement ({order_currency})</th>
                                 <th className={`text-end fw-semibold ${isAbove ? 'text-success' : 'text-danger'}`}>
                                     {isAbove ? '+ Difference' : '− Difference'}
                                 </th>

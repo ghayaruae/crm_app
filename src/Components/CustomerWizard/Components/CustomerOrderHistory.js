@@ -11,6 +11,8 @@ const CustomerOrderHistory = ({ business_id }) => {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const GetBusinessOrderHistory = async () => {
         try {
             const headers = apiHeaderJson;
@@ -77,7 +79,7 @@ const CustomerOrderHistory = ({ business_id }) => {
                                                                 {item?.business_order_payment_method}
                                                             </td>
                                                             <td className='text-success fw-bold'>
-                                                                {item?.business_order_grand_total} AED
+                                                                {item?.business_order_grand_total} {order_currency}
                                                             </td>
                                                             <td>
                                                                 {GetStatusBadge(item?.business_order_status)}

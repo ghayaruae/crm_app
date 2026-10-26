@@ -6,6 +6,8 @@ import { DateFormater } from "../../Components/GlobalFunctions";
 const BusinessesChart = () => {
     const { apiHeaderJson, apiURL } = useContext(ConfigContext);
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const [getTargetAmount, setGetTargetAmount] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -59,8 +61,8 @@ const BusinessesChart = () => {
 
     // Format currency with ₹ and thousand separators
     const formatCurrency = (amount) => {
-        if (!amount && amount !== 0) return '0 AED';
-        return `${amount.toFixed(2)} AED`;
+        if (!amount && amount !== 0) return `0 ${order_currency}`;
+        return `${amount.toFixed(2)} ${order_currency}`;
     };
 
     // Get progress bar color based on percentage

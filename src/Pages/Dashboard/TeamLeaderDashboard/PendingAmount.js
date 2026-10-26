@@ -2,6 +2,7 @@ import CountUp from "react-countup";
 import "./PendingAmount.css";
 
 const PendingAmount = ({ pending_amount = 0 }) => {
+    const order_currency = process.env.REACT_APP_CURRENCY;
     return (
         <div className="pending-alert">
             <div className="pending-content">
@@ -23,7 +24,7 @@ const PendingAmount = ({ pending_amount = 0 }) => {
                             duration={2.5}
                             separator=","
                         />
-                        <span className="currency"> AED</span>
+                        <span className="currency"> {order_currency}</span>
                     </h2>
 
                     <p className="pending-subtext">

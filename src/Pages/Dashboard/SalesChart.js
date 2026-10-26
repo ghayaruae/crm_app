@@ -27,6 +27,8 @@ const SalesChart = () => {
     const [loading, setLoading] = useState(true);
     const { primaryColor, apiHeaderJson, apiURL } = useContext(ConfigContext);
 
+    const order_currency = process.env.REACT_APP_CURRENCY;
+
     const now = new Date();
 
     const formatDate = (date) => {
@@ -119,7 +121,7 @@ const SalesChart = () => {
                         background:${item.color};
                         margin-right:6px;
                     "></span>
-                    ${item.seriesName}: ${Number(item.value)?.toFixed(2)} AED<br/>
+                    ${item.seriesName}: ${Number(item.value)?.toFixed(2)} ${order_currency}<br/>
                 `;
                 });
 
@@ -155,7 +157,7 @@ const SalesChart = () => {
 
         yAxis: {
             type: "value",
-            name: "Sales (AED)"
+            name: `Sales (${order_currency})`
         },
 
         series: [
@@ -263,7 +265,7 @@ const SalesChart = () => {
                                 </div>
 
                                 <h3 className="mb-0 fw-bold text-success">
-                                    AED {Number(summary.total_amount).toLocaleString(undefined, {
+                                    {order_currency} {Number(summary.total_amount).toLocaleString(undefined, {
                                         minimumFractionDigits: 2,
                                         maximumFractionDigits: 2
                                     })}

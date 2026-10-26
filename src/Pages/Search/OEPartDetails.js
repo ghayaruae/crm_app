@@ -21,6 +21,7 @@ const OEPartDetails = () => {
     const headers = apiHeaderJson
 
     const navigate = useNavigate();
+    const order_currency = process.env.REACT_APP_CURRENCY;
 
     const [data, setData] = useState([])
     const [images, setImages] = useState([])
@@ -399,21 +400,21 @@ const OEPartDetails = () => {
                                                             <div className="border rounded p-3 flex-grow-1">
                                                                 <div className="small text-muted">B2B Price</div>
                                                                 <div className="h5 mb-0">
-                                                                    {current.stock_bb_price || "0"} AED
+                                                                    {current.stock_bb_price || "0"} {order_currency}
                                                                 </div>
                                                             </div>
 
                                                             <div className="border rounded p-3 flex-grow-1">
                                                                 <div className="small text-muted">B2G Price</div>
                                                                 <div className="h5 mb-0">
-                                                                    {current.stock_bg_price || "0"} AED
+                                                                    {current.stock_bg_price || "0"} {order_currency}
                                                                 </div>
                                                             </div>
 
                                                             <div className="border rounded p-3 flex-grow-1">
                                                                 <div className="small text-muted">B2C Price</div>
                                                                 <div className="h5 mb-0">
-                                                                    {current.stock_bc_price || "0"} AED
+                                                                    {current.stock_bc_price || "0"} {order_currency}
                                                                 </div>
                                                             </div>
 
