@@ -12,6 +12,7 @@ import AllBusinesses from "../Pages/Business/AllBusinesses";
 import BusinessDetails from "../Pages/Business/BusinessDetails";
 import BusinessOrders from "../Pages/Business/Orders/BusinessOrders";
 import OrderInfo from "../Pages/Business/Orders/OrderInfo";
+import OrdersByMonth from "../Pages/Business/Orders/OrdersByMonth";
 import Dashboard from "../Pages/Dashboard/Dashboard";
 import MainDashboard from "../Pages/Dashboard/TeamLeaderDashboard/MainDashboard";
 import FollowupList from "../Pages/Masters/Followup/FollowupList";
@@ -53,6 +54,9 @@ const routes = [
   { path: "/OrderInfo/:business_order_id?/:secret_order_id?/:business_order_business_id?", element: <OrderInfo />, routeName: "/OrderInfo" },
   { path: "/ViewOrderInvoice/:secret_order_id?/:business_order_business_id?", element: <ViewOrderInvoice />, routeName: "/ViewOrderInvoice" },
   { path: "/ViewOrderItemInvoice/:business_id?/:business_order_id?/:invoice_id?/:invoice_no?", element: <ViewOrderItemInvoice />, routeName: "/ViewOrderItemInvoice" },
+
+
+  { path: "/OrdersByMonth", element: <OrdersByMonth />, routeName: "/OrdersByMonth" },
 
   ////////////////////// Customer Dashboard Routing ///////////////////////////
   { path: "/CustomerDashboard/:business_id?", element: <CustomerDashboardStates />, routeName: "/CustomerDashboard" },

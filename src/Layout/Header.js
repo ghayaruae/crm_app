@@ -51,6 +51,12 @@ const Header = () => {
           isDropdown: false,
         },
         {
+          id: "SalesmanOrdersBYMMonth",
+          path: "/OrdersByMonth",
+          label: "Orders By Month Report",
+          isDropdown: false,
+        },
+        {
           id: "FullOrdersReport",
           path: "/Reports/FullOrdersReport",
           label: "All Orders Report",
