@@ -152,3 +152,45 @@ export const getValidityDays = (row) => {
 
     return diffDays;
 };
+
+
+export const calculateOrderAmount = (subTotal = 0, blackFridayDiscount = 0, vatPercentage = 5) => {
+    const total = Number(subTotal) || 0;
+    const discount = Number(blackFridayDiscount) || 0;
+    const vatRate = Number(vatPercentage) || 0;
+
+    const discountAmount = (total * discount) / 100;
+    const taxableAmount = total - discountAmount;
+    const vatAmount = (taxableAmount * vatRate) / 100;
+    const grandTotal = taxableAmount + vatAmount;
+
+    return {
+        subTotal: Number(total.toFixed(2)),
+        blackFridayDiscount: Number(discount.toFixed(2)),
+        discountAmount: Number(discountAmount.toFixed(2)),
+        taxableAmount: Number(taxableAmount.toFixed(2)),
+        vatPercentage: vatRate,
+        vatAmount: Number(vatAmount.toFixed(2)),
+        grandTotal: Number(grandTotal.toFixed(2))
+    };
+};
+
+export const isBlackFridayOrder = (date) => {
+    if (!date) return false;
+
+    const normalizedDate = typeof date === "string"
+        ? date.trim().replace(" ", "T")
+        : date;
+
+    const d = new Date(normalizedDate);
+    if (Number.isNaN(d.getTime())) return false;
+
+    const orderDate = [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    return orderDate >= "2026-11-27" &&
+        orderDate <= "2026-12-01";
+};

@@ -6,7 +6,7 @@ import Flatpicker from "react-flatpickr";
 import { TableRows, NoRecords } from '../../Components/Shimmer'
 import { Link, useSearchParams } from 'react-router-dom'
 import { GlobalLimitChanger } from '../../Components/InputElements'
-import { DateFormater, getCurrentDate } from '../../Components/GlobalFunctions'
+import { calculateOrderAmount, DateFormater, getCurrentDate, isBlackFridayOrder } from '../../Components/GlobalFunctions'
 import { GetStatusBadge } from '../../Utils/GetStatusBadge'
 import Select from 'react-select';
 import { downloadExcel } from '../../Components/FileDownloader';
@@ -295,7 +295,18 @@ const FullOrdersReport = () => {
                                                                 </td>
                                                                 <td>{DateFormater(row.business_order_date)}</td>
                                                                 <td>{row.business_order_payment_method}</td>
-                                                                <td className='text-success fw-bold'>{row.display_grand_total}</td>
+                                                                <td>
+                                                                    <span className="text-success fw-bold">
+                                                                        {isBlackFridayOrder(row?.business_order_date)
+                                                                            ? calculateOrderAmount(
+                                                                                row?.business_order_sub_total,
+                                                                                row?.business_order_additional_discount_percentage
+                                                                            ).grandTotal.toFixed(2)
+                                                                            : Number(row?.business_order_grand_total || 0).toFixed(2)
+                                                                        }{" "}
+                                                                        {row?.business_order_currency}
+                                                                    </span>
+                                                                </td>
                                                                 <td>
                                                                     <span className='badge bg-success'>
                                                                         {row?.business_order_earned_points} Points

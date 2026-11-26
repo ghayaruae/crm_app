@@ -282,6 +282,7 @@
 
 import React from "react";
 import dayjs from "dayjs";
+import { calculateOrderAmount, isBlackFridayOrder } from "./GlobalFunctions";
 
 const invoiceStyles = {
     invoiceBox: {
@@ -426,6 +427,7 @@ const PrintStyles = () => (
 
 const Invoice = ({ order, orderItems, address, returnData, cancelData }) => {
     const dir = localStorage.getItem("dir");
+    const order_currency = process.env.REACT_APP_CURRENCY;
 
     const getItemReturns = (itemId) => {
         return returnData?.filter(
@@ -643,12 +645,28 @@ const Invoice = ({ order, orderItems, address, returnData, cancelData }) => {
 
                         <tr style={invoiceStyles.total}>
                             <td colSpan="7" style={invoiceStyles.totalLabelCell} align="right">
-                                {order?.business_order_total_saving > 0 ? "Sub Total" : "Taxable Amount"} :
+                                {order?.business_order_total_saving > 0 || isBlackFridayOrder(order?.business_order_date) ? "Sub Total" : "Taxable Amount"} :
                             </td>
                             <td style={invoiceStyles.totalValueCell} align="right">
                                 {order?.display_sub_total}
                             </td>
                         </tr>
+
+                        {
+                            Number(order?.business_order_additional_discount_percentage) > 0 && (
+                                <tr style={invoiceStyles.total}>
+                                    <td colSpan="7" className='text-danger fw-bold' style={invoiceStyles.totalLabelCell} align="right">
+                                        Black Friday Discount
+                                        <span className='text-danger fw-bold'>
+                                            ({parseFloat(Number(order?.business_order_additional_discount_percentage).toFixed(2))}%)
+                                        </span>
+                                    </td>
+                                    <td style={invoiceStyles.totalValueCell} align="right">
+                                        {parseFloat(Number(order?.business_order_additional_discount || 0).toFixed(2))} {order_currency}
+                                    </td>
+                                </tr>
+                            )
+                        }
 
                         {Number(order.business_order_total_saving) > 0 && (
                             <tr style={invoiceStyles.total}>
@@ -672,7 +690,25 @@ const Invoice = ({ order, orderItems, address, returnData, cancelData }) => {
                             </tr>
                         )}
 
-
+                        {
+                            (
+                                Number(order?.business_order_total_saving) > 0 ||
+                                isBlackFridayOrder(order?.business_order_date)
+                            ) && (
+                                <tr>
+                                    <td>Taxable Amount :</td>
+                                    <td className="text-end">
+                                        {parseFloat(Number(
+                                            order?.business_order_sub_total > 0
+                                                ? Number(order?.business_order_sub_total || 0) -
+                                                Number(order?.business_order_additional_discount || 0) -
+                                                Number(order?.business_order_total_saving || 0)
+                                                : 0
+                                        ).toFixed(2))} {order_currency}
+                                    </td>
+                                </tr>
+                            )
+                        }
 
                         {order.shipping_charges > 0 && (
                             <tr style={invoiceStyles.total}>
@@ -700,7 +736,15 @@ const Invoice = ({ order, orderItems, address, returnData, cancelData }) => {
                                 VAT 5%
                             </td>
                             <td style={invoiceStyles.totalValueCell} align="right">
-                                <strong>{order.display_vat_amount ?? 0}</strong>
+                                <strong>
+                                    {
+                                        isBlackFridayOrder(order?.business_order_date)
+                                            ? `${Number(calculateOrderAmount(
+                                                order?.business_order_sub_total,
+                                                order?.business_order_additional_discount_percentage
+                                            ).vatAmount || 0).toFixed(2)} ${order_currency}`
+                                            : order?.display_vat_amount}
+                                </strong>
                             </td>
                         </tr>
 
@@ -722,7 +766,16 @@ const Invoice = ({ order, orderItems, address, returnData, cancelData }) => {
                                 }}
                                 align="right"
                             >
-                                <strong>{order.display_grand_total}</strong>
+                                <strong>
+                                    {
+                                        isBlackFridayOrder(order?.business_order_date)
+                                            ? `${Number(calculateOrderAmount(
+                                                order?.business_order_sub_total,
+                                                order?.business_order_additional_discount_percentage
+                                            ).grandTotal || 0).toFixed(2)} ${order_currency}`
+                                            : order?.display_grand_total
+                                    }
+                                </strong>
                             </td>
                         </tr>
                     </tbody>

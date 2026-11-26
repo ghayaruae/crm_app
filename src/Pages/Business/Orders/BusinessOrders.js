@@ -6,7 +6,7 @@ import axios from 'axios'
 import Flatpicker from "react-flatpickr";
 import { TableRows, NoRecords } from '../../../Components/Shimmer'
 import { Link } from 'react-router-dom'
-import { DateFormater } from '../../../Components/GlobalFunctions'
+import { calculateOrderAmount, DateFormater, isBlackFridayOrder } from '../../../Components/GlobalFunctions'
 import { GlobalLimitChanger } from '../../../Components/InputElements'
 import { GetStatusBadge } from '../../../Utils/GetStatusBadge'
 
@@ -252,7 +252,18 @@ const BusinessOrders = () => {
                                                                     </td>
                                                                     <td>{DateFormater(row.business_order_date)}</td>
                                                                     <td>{row.business_order_payment_method}</td>
-                                                                    <td className='text-success fw-bold'>{row.business_order_grand_total} {order_currency}</td>
+                                                                    <td>
+                                                                        <span className="text-success fw-bold">
+                                                                            {isBlackFridayOrder(row?.business_order_date)
+                                                                                ? calculateOrderAmount(
+                                                                                    row?.business_order_sub_total,
+                                                                                    row?.business_order_additional_discount_percentage
+                                                                                ).grandTotal.toFixed(2)
+                                                                                : Number(row?.business_order_grand_total || 0).toFixed(2)
+                                                                            }{" "}
+                                                                            {row?.business_order_currency}
+                                                                        </span>
+                                                                    </td>
                                                                     <td>{row.business_order_earned_points}</td>
                                                                     <td>{GetStatusBadge(row.business_order_status)}</td>
                                                                     <td className='d-flex gap-2 justify-content-center'>

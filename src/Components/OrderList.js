@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { ConfigContext } from '../Context/ConfigContext';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { calculateOrderAmount, isBlackFridayOrder } from './GlobalFunctions';
 
 const OrderList = ({
   orderItems,
@@ -649,12 +650,26 @@ const OrderList = ({
 
 
                     <tr>
-                      <td>{orderDetails?.business_order_total_saving > 0 ? "Sub Total" : "Taxable Amount"} :</td>
+                      <td>{Number(orderDetails?.business_order_total_saving) > 0 || isBlackFridayOrder(orderDetails?.business_order_date) ? "Sub Total" : "Taxable Amount"} :</td>
                       <td className="text-end">
                         {orderDetails.display_excl_vat}
                       </td>
                     </tr>
-
+                    {
+                      Number(orderDetails?.business_order_additional_discount_percentage) > 0 && (
+                        <tr>
+                          <td className='text-danger fw-bold'>
+                            Black Friday Discount
+                            <span className='text-danger fw-bold'>
+                              ({parseFloat(Number(orderDetails?.business_order_additional_discount_percentage).toFixed(2))}%)
+                            </span>
+                          </td>
+                          <td className="text-end">
+                            {parseFloat(Number(orderDetails?.business_order_additional_discount || 0).toFixed(2))} {order_currency}
+                          </td>
+                        </tr>
+                      )
+                    }
 
                     {
                       orderDetails?.business_order_total_saving > 0 && (
@@ -668,18 +683,35 @@ const OrderList = ({
                     }
 
                     {
-                      orderDetails?.business_order_total_saving > 0 && <tr>
-                        <td>Taxable Amount :</td>
-                        <td className="text-end">
-                          {orderDetails?.business_order_sub_total - orderDetails?.business_order_total_saving ?? 0} {order_currency}
-                        </td>
-                      </tr>
+                      (
+                        Number(orderDetails?.business_order_total_saving) > 0 ||
+                        isBlackFridayOrder(orderDetails?.business_order_date)
+                      ) && (
+                        <tr>
+                          <td>Taxable Amount :</td>
+                          <td className="text-end">
+                            {parseFloat(Number(
+                              orderDetails?.business_order_sub_total > 0
+                                ? Number(orderDetails?.business_order_sub_total || 0) -
+                                Number(orderDetails?.business_order_additional_discount || 0) -
+                                Number(orderDetails?.business_order_total_saving || 0)
+                                : 0
+                            ).toFixed(2))} {order_currency}
+                          </td>
+                        </tr>
+                      )
                     }
 
                     <tr>
                       <td>VAT 5% :</td>
                       <td className="text-end">
-                        {orderDetails?.display_vat_amount}
+                        {
+                          isBlackFridayOrder(orderDetails?.business_order_date)
+                            ? `${Number(calculateOrderAmount(
+                              orderDetails?.business_order_sub_total,
+                              orderDetails?.business_order_additional_discount_percentage
+                            ).vatAmount || 0).toFixed(2)} ${order_currency}`
+                            : orderDetails?.display_vat_amount}
                       </td>
                     </tr>
 
@@ -702,7 +734,14 @@ const OrderList = ({
                     <tr className="border-top border-top-dashed">
                       <th scope='row'>Grand Total</th>
                       <th className="text-end">
-                        {orderDetails?.display_grand_total}
+                        {
+                          isBlackFridayOrder(orderDetails?.business_order_date)
+                            ? `${Number(calculateOrderAmount(
+                              orderDetails?.business_order_sub_total,
+                              orderDetails?.business_order_additional_discount_percentage
+                            ).grandTotal || 0).toFixed(2)} ${order_currency}`
+                            : orderDetails?.display_grand_total
+                        }
                       </th>
                     </tr>
 

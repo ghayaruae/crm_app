@@ -161,6 +161,7 @@ const PrintStyles = () => (
 
 const OrderItemInvoice = ({ order, orderItems, address, returnData, cancelData, invoice_no }) => {
     const dir = localStorage.getItem("dir");
+    const order_currency = process.env.REACT_APP_CURRENCY;
 
     const getItemReturns = (itemId) => {
         return returnData?.filter(
@@ -369,12 +370,57 @@ const OrderItemInvoice = ({ order, orderItems, address, returnData, cancelData, 
 
                         <tr style={invoiceStyles.total}>
                             <td colSpan="7" style={invoiceStyles.totalLabelCell} align="right">
-                                {Number(order.business_order_total_saving) > 0 ? "Sub Total" : "Taxable Amount"} :
+                                {Number(order.business_order_total_saving) > 0 || orderItems[0]?.accounts_invoice_discount_amount > 0 ? "Sub Total" : "Taxable Amount"} :
                             </td>
                             <td style={invoiceStyles.totalValueCell} align="right">
                                 {order?.display_sub_total}
                             </td>
                         </tr>
+
+                        {orderItems[0]?.accounts_invoice_discount_amount > 0 && (
+                            <>
+
+                                <tr style={invoiceStyles.total}>
+
+                                    <td
+                                        colSpan="7"
+                                        style={invoiceStyles.totalLabelCell}
+                                        align="right"
+                                    >
+                                        Discount :
+                                    </td>
+
+                                    <td
+                                        style={invoiceStyles.totalValueCell}
+                                        align="right"
+                                    >
+                                        {order?.accounts_invoice_discount_amount}
+                                    </td>
+
+                                </tr>
+
+
+                                <tr style={invoiceStyles.total}>
+
+                                    <td
+                                        colSpan="7"
+                                        style={invoiceStyles.totalLabelCell}
+                                        align="right"
+                                    >
+                                        Taxable Amount :
+                                    </td>
+
+                                    <td
+                                        style={invoiceStyles.totalValueCell}
+                                        align="right"
+                                    >
+                                        {order.invoice_taxable_amount}
+                                    </td>
+
+                                </tr>
+
+                            </>
+                        )}
 
                         <tr style={invoiceStyles.total}>
                             <td colSpan="7" style={invoiceStyles.totalLabelCell} align="right">
