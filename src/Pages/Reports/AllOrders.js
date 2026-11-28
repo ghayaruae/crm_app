@@ -268,9 +268,9 @@ const AllOrders = () => {
                                                                 <td>{row.business_order_payment_method}</td>
                                                                 <td>
                                                                     <span className="text-success fw-bold">
-                                                                        {isBlackFridayOrder(row?.business_order_date)
+                                                                        {isBlackFridayOrder(row?.business_order_date) && row.business_order_additional_discount_percentage > 0
                                                                             ? calculateOrderAmount(
-                                                                                row?.business_order_sub_total,
+                                                                                row?.business_order_grand_total,
                                                                                 row?.business_order_additional_discount_percentage
                                                                             ).grandTotal.toFixed(2)
                                                                             : Number(row?.business_order_grand_total || 0).toFixed(2)
