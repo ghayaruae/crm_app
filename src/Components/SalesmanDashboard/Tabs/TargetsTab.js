@@ -3,6 +3,7 @@ import { ConfigContext } from '../../../Context/ConfigContext'
 import axios from 'axios'
 import { NoRecords, TableRows } from '../../Shimmer'
 import { DateFormater } from '../../GlobalFunctions'
+import { GlobalLimitChanger } from '../../InputElements'
 
 const TargetsTab = () => {
 
@@ -47,7 +48,7 @@ const TargetsTab = () => {
 
     useEffect(() => {
         getList()
-    }, [])
+    }, [ page, limit])
 
     return (
         <>
@@ -108,7 +109,7 @@ const TargetsTab = () => {
                                                                     ))}
                                                                 </select>
                                                             </div>
-                                                            {/* <div className='col-md-2'>
+                                                            <div className='col-md-2'>
                                                                 <GlobalLimitChanger
                                                                     placeholder="Set limit:"
                                                                     name="globalLimit"
@@ -116,7 +117,7 @@ const TargetsTab = () => {
                                                                     onChange={setLimit}
                                                                     showAllValue={totalRecords}
                                                                 />
-                                                            </div> */}
+                                                            </div>
                                                             <button disabled={!next || loading} type="button" onClick={handleNext} className="btn btn-primary btn-label waves-effect right waves-light">
                                                                 <i className="ri-arrow-right-line label-icon align-middle fs-16 ms-2" /> Next
                                                             </button>
