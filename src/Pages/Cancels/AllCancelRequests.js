@@ -105,7 +105,7 @@ const CancelRequests = () => {
                     <div className="row">
                         <div className="col-md-12">
                             <div className="card shadow-sm" id="contactList">
-                                <div className="card-header text-center" style={{ background: primaryColor }}>
+                                <div className="card-header" style={{ background: primaryColor }}>
                                     <h4 className="card-title text-white mb-0">All Cancel Requests</h4>
                                 </div>
                                 <div className="card-body p-4 pb-2">

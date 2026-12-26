@@ -325,7 +325,7 @@ const ViewCancelRequest = () => {
 
                             {/* Footer Actions */}
                             <div className="d-flex justify-content-end mt-3">
-                                <NavLink to="/Reports/CancelRequestList">
+                                <NavLink to="/Reports/CancelRequests">
                                     <button
                                         type="button"
                                         className="btn btn-light"
