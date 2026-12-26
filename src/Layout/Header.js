@@ -221,19 +221,25 @@ const Header = () => {
       ],
     },
     {
+      id: "ReturnRequests",
+      icon: "ri-refund-line",
+      label: "Return Requests",
+      isDropdown: false,
+      path: "/Reports/ReturnRequests",
+    },
+    {
+      id: "CancelRequests",
+      icon: "ri-mail-close-line",
+      label: "Cancel Requests",
+      isDropdown: false,
+      path: "/Reports/CancelRequests",
+    },
+    {
       id: "Salesman",
       icon: "ri-user-3-line fs-22",
       label: "Salesman",
-      isDropdown: true,
-      dropdownId: "sidebarSalesman",
-      items: [
-        {
-          id: "ManageSalesman",
-          path: "/Masters/ManageUsers",
-          label: "Manage Salesman",
-          isDropdown: false,
-        },
-      ],
+      isDropdown: false,
+      path: "/Masters/ManageUsers",
     },
   ];
 

@@ -13,6 +13,8 @@ import BusinessDetails from "../Pages/Business/BusinessDetails";
 import BusinessOrders from "../Pages/Business/Orders/BusinessOrders";
 import OrderInfo from "../Pages/Business/Orders/OrderInfo";
 import OrdersByMonth from "../Pages/Business/Orders/OrdersByMonth";
+import CancelRequests from "../Pages/Cancels/AllCancelRequests";
+import ViewCancelRequest from "../Pages/Cancels/ViewCancelRequest";
 import Dashboard from "../Pages/Dashboard/Dashboard";
 import MainDashboard from "../Pages/Dashboard/TeamLeaderDashboard/MainDashboard";
 import FollowupList from "../Pages/Masters/Followup/FollowupList";
@@ -36,6 +38,8 @@ import TargetReport from "../Pages/Reports/TargetReport";
 import CreateRequest from "../Pages/RequestInquiry/CreateRequest";
 import RequestPartList from "../Pages/RequestInquiry/RequestPartList";
 import SalesmanRequestPartList from "../Pages/RequestInquiry/SalesmanRequestPartList";
+import ReturnRequests from "../Pages/Returns/ReturnRequests";
+import ViewReturnRequest from "../Pages/Returns/ViewReturnRequest";
 import OEPartDetails from "../Pages/Search/OEPartDetails";
 import SearchOEParts from "../Pages/Search/SearchOEParts";
 
@@ -82,6 +86,11 @@ const routes = [
   { path: "/Reports/NoRecendsOrderReport", element: <NoRecendsOrderReports />, routeName: "/Reports/NoRecendsOrderReport" },
   { path: "/Reports/AllNoRecentOrdersReport", element: <AllNoRecentOrdersReport />, routeName: "/Reports/AllNoRecentOrdersReport" },
   { path: "/Reports/QuotationsReport", element: <QuotationsReport />, routeName: "/Reports/QuotationsReport" },
+
+  { path: "/Reports/ReturnRequests", element: <ReturnRequests />, routeName: "/Reports/ReturnRequests" },
+  { path: "/Reports/ViewReturnRequest/:business_return_id", element: <ViewReturnRequest />, routeName: "/Reports/ViewReturnRequest" },
+  { path: "/Reports/CancelRequests", element: <CancelRequests />, routeName: "/Reports/CancelRequests" },
+  { path: "/Reports/ViewCancelRequest/:business_order_cancel_id", element: <ViewCancelRequest />, routeName: "/Reports/ViewCancelRequest" },
 
   ////////////////////// Masters Routing ///////////////////////////
   { path: "/Masters/ManageTarget", element: <ManageTarget />, routeName: "/Masters/ManageTarget" },
