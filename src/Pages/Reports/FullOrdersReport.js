@@ -27,6 +27,8 @@ const FullOrdersReport = () => {
     const [keyword, setKeyword] = useState('')
     const [dateRange, setDateRange] = useState([])
     const [isUpdate, setIsUpdate] = useState(false)
+    const [selectedSalesman, setSelectedSalesman] = useState(null)
+    const [salesmanOptions, setSalesmanOptions] = useState([])
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -35,6 +37,23 @@ const FullOrdersReport = () => {
 
     const [page, setPage] = useState(pageFromUrl);
     const [limit, setLimit] = useState(limitFromUrl);
+
+    const getSalesmanList = async () => {
+        try {
+            const response = await axios.get(`${apiURL}Masters/GetSalesmanList`, { headers })
+            const { success, data } = response.data
+
+            if (success) {
+                const options = data.map((item) => ({
+                    value: item.business_salesman_id,
+                    label: item.business_salesmen_name
+                }));
+                setSalesmanOptions(options)
+            }
+        } catch (error) {
+            console.error(error)
+        }
+    }
 
     const getData = async () => {
         try {
@@ -47,7 +66,8 @@ const FullOrdersReport = () => {
                     limit,
                     from_date: dateRange[0] || "",
                     to_date: dateRange[1] || "",
-                    status: selectedStatus
+                    status: selectedStatus,
+                    business_salesman_id: selectedSalesman
                 }
             })
             const { success, data, page: currentPage, next, prev, total_pages, total_records } = response.data
@@ -122,6 +142,7 @@ const FullOrdersReport = () => {
         setKeyword("");
         setDateRange([])
         setSelectedStatus(null)
+        setSelectedSalesman(null)
         setPage(1)
         if (datePickerRef.current && datePickerRef.current.flatpickr) {
             datePickerRef.current.flatpickr.clear();
@@ -141,6 +162,10 @@ const FullOrdersReport = () => {
     useEffect(() => {
         getData();
     }, [limit, page, isUpdate])
+
+    useEffect(() => {
+        getSalesmanList();
+    }, [])
 
     return (
         <>
@@ -191,6 +216,20 @@ const FullOrdersReport = () => {
                                                 </div>
                                             </div>
 
+                                            <div className="col-lg-3 col-md-6 col-12">
+                                                <Select
+                                                    name="business_salesman_id"
+                                                    theme={selectTheme}
+                                                    styles={selectStyle}
+                                                    options={salesmanOptions}
+                                                    placeholder="Select Salesman"
+                                                    value={salesmanOptions.find(opt => opt.value === selectedSalesman) || null}
+                                                    onChange={(selected) => setSelectedSalesman(selected.value ? selected.value : null)}
+                                                    classNamePrefix="react-select"
+                                                    isClearable
+                                                />
+                                            </div>
+
                                             {/* Date Range */}
                                             <div className="col-lg-3 col-md-6 col-12">
                                                 <Flatpicker
@@ -225,7 +264,7 @@ const FullOrdersReport = () => {
                                                     type="button"
                                                     className="btn btn-danger btn-label right"
                                                     onClick={handleSearch}
-                                                    disabled={!keyword && dateRange.length === 0 && !selectedStatus}
+                                                    disabled={!keyword && dateRange.length === 0 && !selectedStatus && !selectedSalesman}
                                                 >
                                                     Filter
                                                     <i className="ri-filter-line label-icon align-middle fs-16 ms-2"></i>
@@ -235,7 +274,7 @@ const FullOrdersReport = () => {
                                                     type="button"
                                                     className="btn btn-light"
                                                     onClick={handelClear}
-                                                    disabled={!keyword && dateRange.length === 0 && !selectedStatus}
+                                                    disabled={!keyword && dateRange.length === 0 && !selectedStatus && !selectedSalesman}
                                                 >
                                                     Reset
                                                 </button>
