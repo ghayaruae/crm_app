@@ -7,16 +7,14 @@ import axios from "axios";
 
 const NoRecentOrders = () => {
 
-    const { primaryColor } = useContext(ConfigContext);
-
-    const { apiHeaderJson, apiURL } = useContext(ConfigContext);
+    const { apiHeaderJson, apiURL, primaryColor, dash_business_salesman_id } = useContext(ConfigContext);
     const headers = apiHeaderJson;
     const [noRecentOrders, setNoRecentOrders] = useState([]);
 
 
     const GetBusinessesNoRecentOrders = async () => {
         try {
-            const response = await axios.get(`${apiURL}Dashboard/GetBusinessesNoRecentOrders`, { params: { limit: 5, page: 1 }, headers });
+            const response = await axios.get(`${apiURL}Dashboard/GetBusinessesNoRecentOrders`, { params: { limit: 5, page: 1, business_salesman_id: dash_business_salesman_id }, headers });
             if (response.data.success) {
                 setNoRecentOrders(response.data.data);
             }
@@ -26,8 +24,9 @@ const NoRecentOrders = () => {
     };
 
     useEffect(() => {
+        if (!dash_business_salesman_id) return;
         GetBusinessesNoRecentOrders()
-    }, [])
+    }, [dash_business_salesman_id]);
 
     return (
         <div className="card shadow-sm border-0">

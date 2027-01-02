@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useState } from 'react';
 
 export const ConfigContext = createContext();
 
@@ -14,6 +14,16 @@ export const ConfigProvider = ({ children }) => {
   const [selectedMonth, setSelectedMonth] = useState((new Date().getMonth() + 1).toString());
   const [permissions] = useState(JSON.parse(localStorage.getItem("user_permissions")) || [])
   const primaryColor = '#132530';
+
+  // Dashboard-only salesman override (persisted separately)
+  const [dash_business_salesman_id, setDashBusinessSalesmanIdState] = useState(() => {
+    return localStorage.getItem('dash_business_salesman_id') || business_salesman_id || ''
+  })
+
+  const setBusinessSalesmanId = useCallback((id) => {
+    setDashBusinessSalesmanIdState(id)
+    localStorage.setItem('dash_business_salesman_id', id)
+  }, [])
 
   const handleUpdateLogin = (data, permissions) => {
     setToken(data.token);
@@ -51,7 +61,7 @@ export const ConfigProvider = ({ children }) => {
   });
 
   const selectStyle = {
-    control: (styles, state) => {
+    control: (styles) => {
       return {
         ...styles,
         backgroundColor: "#fff",
@@ -59,7 +69,7 @@ export const ConfigProvider = ({ children }) => {
     },
   };
 
-  var vals = {
+  const vals = {
     apiURL,
     dcapiurl,
     token,
@@ -75,7 +85,9 @@ export const ConfigProvider = ({ children }) => {
     selectTheme,
     business_salesman_id,
     statusOptions,
-    permissions
+    permissions,
+    dash_business_salesman_id,
+    setBusinessSalesmanId
   };
 
   return (

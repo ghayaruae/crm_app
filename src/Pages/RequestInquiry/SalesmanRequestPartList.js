@@ -10,7 +10,7 @@ import { saveAs } from 'file-saver';
 
 const SalesmanRequestPartList = () => {
 
-    const { primaryColor, apiHeaderJson, apiURL } = useContext(ConfigContext)
+    const { primaryColor, apiHeaderJson, apiURL, business_salesman_id } = useContext(ConfigContext)
     const headers = apiHeaderJson;
 
     const [data, setData] = useState([])
@@ -31,7 +31,7 @@ const SalesmanRequestPartList = () => {
                 `${apiURL}Masters/GetSalesmanPartInquiry`,
                 {
                     headers,
-                    params: { page, limit, keyword }
+                    params: { page, limit, keyword, business_salesman_id: business_salesman_id }
                 }
             );
 
@@ -71,7 +71,7 @@ const SalesmanRequestPartList = () => {
         }, 500);
 
         return () => clearTimeout(delay);
-    }, [keyword, page, limit]);
+    }, [keyword, page, limit, business_salesman_id]);
 
     return (
         <>

@@ -6,7 +6,7 @@ import { DateFormater } from '../../GlobalFunctions'
 
 const InquiriesTab = () => {
 
-    const { apiHeaderJson, apiURL, business_salesman_id } = useContext(ConfigContext)
+    const { apiHeaderJson, apiURL, dash_business_salesman_id } = useContext(ConfigContext)
 
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(true)
@@ -18,7 +18,7 @@ const InquiriesTab = () => {
             const headers = apiHeaderJson
             const response = await axios.get(`${apiURL}Masters/GetSalesmanPartInquiry`, {
                 headers,
-                params: { business_salesman_id }
+                params: { business_salesman_id: dash_business_salesman_id }
             })
             const { success, data } = response.data
 
@@ -33,8 +33,9 @@ const InquiriesTab = () => {
     }
 
     useEffect(() => {
+        if (!dash_business_salesman_id) return;
         getList()
-    }, [])
+    }, [dash_business_salesman_id])
 
     return (
         <>

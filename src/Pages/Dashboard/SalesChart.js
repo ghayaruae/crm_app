@@ -25,7 +25,7 @@ const SalesChart = () => {
         total_cancelled: 0
     });
     const [loading, setLoading] = useState(true);
-    const { primaryColor, apiHeaderJson, apiURL } = useContext(ConfigContext);
+    const { primaryColor, apiHeaderJson, apiURL, dash_business_salesman_id } = useContext(ConfigContext);
 
     const order_currency = process.env.REACT_APP_CURRENCY;
 
@@ -57,7 +57,7 @@ const SalesChart = () => {
 
             const response = await axios.get(`${apiURL}Dashboard/GetMonthlySalesBySalesman`, {
                 headers: apiHeaderJson,
-                params: { from_date, to_date }
+                params: { from_date, to_date, business_salesman_id: dash_business_salesman_id }
             });
 
             const {
@@ -100,10 +100,10 @@ const SalesChart = () => {
     };
 
     useEffect(() => {
-        if (fromDate && toDate) {
+        if (fromDate && toDate && dash_business_salesman_id) {
             getData();
         }
-    }, [fromDate, toDate]);
+    }, [fromDate, toDate, dash_business_salesman_id]);
 
     const option = {
         tooltip: {

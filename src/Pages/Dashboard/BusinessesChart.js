@@ -4,7 +4,7 @@ import { ConfigContext } from "../../Context/ConfigContext";
 import { DateFormater } from "../../Components/GlobalFunctions";
 
 const BusinessesChart = () => {
-    const { apiHeaderJson, apiURL } = useContext(ConfigContext);
+    const { apiHeaderJson, apiURL, dash_business_salesman_id } = useContext(ConfigContext);
 
     const order_currency = process.env.REACT_APP_CURRENCY;
 
@@ -18,7 +18,7 @@ const BusinessesChart = () => {
 
             const response = await axios.get(
                 `${apiURL}Dashboard/GetSalesmanTargetChartData`,
-                { headers }
+                { headers, params: { business_salesman_id: dash_business_salesman_id } }
             );
 
             if (response?.data?.success) {
@@ -35,8 +35,9 @@ const BusinessesChart = () => {
     };
 
     useEffect(() => {
+        if (!dash_business_salesman_id) return;
         GetSalesmanTargetChartData();
-    }, []);
+    }, [dash_business_salesman_id]);
 
     // Calculate values based on actual API response structure
     const targetAmount = parseFloat(getTargetAmount?.total_target_amount || 0);

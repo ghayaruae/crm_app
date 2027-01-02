@@ -7,7 +7,7 @@ import { GlobalLimitChanger } from '../../InputElements'
 
 const FollowupsTab = () => {
 
-    const { apiHeaderJson, apiURL } = useContext(ConfigContext)
+    const { apiHeaderJson, apiURL, dash_business_salesman_id } = useContext(ConfigContext)
 
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(true)
@@ -23,7 +23,7 @@ const FollowupsTab = () => {
             const headers = apiHeaderJson
             const response = await axios.get(`${apiURL}Masters/GetFollowupsBySalesman`, {
                 headers,
-                params: { page, limit }
+                params: { page, limit, business_salesman_id: dash_business_salesman_id }
             })
             const { success, data, page: currentPage, next, prev, total_pages, total_records } = response.data
 
@@ -47,8 +47,9 @@ const FollowupsTab = () => {
     const handleChange = (e) => setPage(parseInt(e.target.value, 10));
 
     useEffect(() => {
+        if (!dash_business_salesman_id) return;
         getList()
-    }, [ page, limit])
+    }, [page, limit, dash_business_salesman_id])
 
     return (
         <>
